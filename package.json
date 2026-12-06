@@ -1,0 +1,31 @@
+{
+  "name": "fact-or-fiction",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A single-player fact-or-fiction game and remote MCP server. The question bank is pre-generated, so playing costs $0 in model fees.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate-bank.ts",
+    "verify-sources": "node scripts/verify-sources.mjs",
+    "generate-bank": "node scripts/generate-bank.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run validate && npm run typecheck && npm test",
+    "types": "wrangler types --include-runtime false"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.50.0"
+  },
+  "dependencies": {
+    "hono": "^4.9.0"
+  }
+}

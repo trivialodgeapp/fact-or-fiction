@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Fact or Fiction demo placeholder</title>
+  <desc id="desc">Replace this file with a 5 to 15 second demo.gif of a round: pick a topic, choose a statement, and reveal the source.</desc>
+  <rect width="960" height="540" fill="#f4ecdf"/>
+  <rect x="48" y="48" width="864" height="444" rx="28" fill="#fffaf3" stroke="#1b1612" stroke-opacity="0.12"/>
+  <rect x="88" y="96" width="72" height="10" fill="#b42318"/>
+  <text x="88" y="150" fill="#1b1612" font-family="Georgia, serif" font-size="42">Fact or Fiction</text>
+  <text x="88" y="210" fill="#5c5148" font-family="Georgia, sans-serif" font-size="24">Demo GIF placeholder</text>
+  <text x="88" y="268" fill="#1b1612" font-family="Georgia, serif" font-size="28">Pick a topic → two cards → a guess → the source.</text>
+  <text x="88" y="330" fill="#5c5148" font-family="Georgia, sans-serif" font-size="22">Record a 5–15 second clip and replace this file</text>
+  <text x="88" y="364" fill="#5c5148" font-family="Georgia, sans-serif" font-size="22">with docs/demo.gif before you publish the README.</text>
+</svg>
