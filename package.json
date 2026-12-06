@@ -27,5 +27,8 @@
   },
   "dependencies": {
     "hono": "^4.9.0"
+  },
+  "overrides": {
+    "@types/node": "^22.19.0"
   }
 }
