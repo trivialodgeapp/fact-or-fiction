@@ -118,6 +118,7 @@ function hiddenRound(round: Round, rng: Rng) {
     topic_slug: dealt.topic_slug,
     difficulty: dealt.difficulty,
     statements: dealt.statements,
+    note: "One statement is true and one is false. Don't present either as fact until you call reveal_answer.",
   };
 }
 
