@@ -2,6 +2,7 @@
   "name": "fact-or-fiction",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A single-player fact-or-fiction game and remote MCP server. The question bank is pre-generated, so playing costs $0 in model fees.",
   "type": "module",
   "engines": {

@@ -2,10 +2,13 @@
 
 A single-player game: two statements appear, one is a real fact and one is a convincing fake, you guess which is true, and the reveal shows a source plus why the fake is wrong.
 
-![Demo GIF placeholder. Replace docs/demo-placeholder.svg with a 5–15 second docs/demo.gif of a round.](docs/demo-placeholder.svg)
-
-**Play the demo →** _Add your `workers.dev` URL here after `npx wrangler deploy`._
+**[Play it live](https://fact-or-fiction.trivialodge.workers.dev)**
+· [MCP endpoint](https://fact-or-fiction.trivialodge.workers.dev/mcp)
 · **[Source](https://github.com/trivialodgeapp/fact-or-fiction)**
+
+The game is live on Cloudflare’s free plan at $0.
+
+![The live Fact or Fiction game loads two statements, a guess is chosen, and the reveal shows the source.](docs/demo.gif)
 
 Built with [Grok](https://grok.com) and [Cloudflare Workers](https://developers.cloudflare.com/workers/). Not affiliated with xAI.
 
@@ -46,7 +49,7 @@ The bank is in this public repository, so a determined reader can look up answer
 
 Grok wrote this question bank during development: 340 rounds across 20 topics, each with a true statement, a source URL, a plausible fake, and a one- or two-sentence explanation. The facts favor well-established claims (science, history, geography, animals, space, food, sports, the human body, language, and more).
 
-Before the bank was checked in, every source URL was fetched and had to respond. A sample of the stricter claims was also compared with the text of the cited page, and a few wordings were tightened so the page actually states the figure (for example the Moon’s semimajor axis, the mean ocean depth, and Cleopatra’s reign). No round was dropped for a dead link. The game does not re-check sources on each play.
+Each round links to a public source. A sample of rounds was compared with the cited page, and a few wordings were tightened to match what the page actually says. That check can still be wrong, and the game does not re-check sources on each play.
 
 `scripts/generate-bank.mjs` shows how you could regenerate rounds with the xAI Responses API, including web search and a JSON schema. You supply `XAI_API_KEY` yourself. The script is not run in CI, and the key is never committed. The shipped Worker does not call it.
 
@@ -86,14 +89,16 @@ Open the URL Wrangler prints, usually <http://127.0.0.1:8787>.
 
 ## Deploy
 
-Deploy from your own Cloudflare account. This repo does not ship a live URL.
+This copy is already live at [https://fact-or-fiction.trivialodge.workers.dev](https://fact-or-fiction.trivialodge.workers.dev), on Cloudflare’s free plan, at $0. A quick check is `GET /api/health`, which should return `"ok": true`.
+
+To run your own copy, deploy from your Cloudflare account:
 
 ```bash
 npx wrangler login
 npx wrangler deploy
 ```
 
-The first deploy on a new account may ask you to register a `workers.dev` subdomain. No secrets and no KV namespace are required. Put the resulting URL in the demo line at the top of this README, and replace `docs/demo-placeholder.svg` with a short GIF of a real round.
+The first deploy on a new account may ask you to register a `workers.dev` subdomain. No secrets and no KV namespace are required.
 
 `namespace_id` on the rate limiter is account-wide. `74001` is arbitrary. Change it if another Worker in the same account already uses that id, or the counters will be shared.
 
@@ -102,6 +107,8 @@ The first deploy on a new account may ask you to register a `workers.dev` subdom
 ## HTTP API
 
 ### `GET /api/health`
+
+A quick check that the Worker is up. Open `/api/health` in a browser, or `curl` it.
 
 ```json
 { "ok": true, "mode": "static-bank", "rounds": 340, "topics": 20 }
@@ -163,7 +170,7 @@ Streaks are stored in the browser, not on the server.
 
 The same Worker serves a remote MCP server at:
 
-`https://YOUR_WORKER.workers.dev/mcp`
+`https://fact-or-fiction.trivialodge.workers.dev/mcp`
 
 Grok can attach it as a Remote MCP tool on the **Responses API**. The transport is Streaming HTTP. Checked against [Remote MCP tools](https://docs.grok.com/developers/tools/remote-mcp) on 6 December 2026:
 
@@ -194,7 +201,7 @@ curl https://api.x.ai/v1/responses \
     "input": "Give me one fact-or-fiction round about space, then reveal the answer.",
     "tools": [{
       "type": "mcp",
-      "server_url": "https://YOUR_WORKER.workers.dev/mcp",
+      "server_url": "https://fact-or-fiction.trivialodge.workers.dev/mcp",
       "server_label": "fact-or-fiction",
       "server_description": "Deal sourced fact-or-fiction rounds from a fixed question bank.",
       "allowed_tools": ["get_fact_or_fiction", "list_topics", "reveal_answer"]
@@ -233,6 +240,18 @@ npm run verify-sources
 ```
 
 `npm run generate-bank` is optional and spends money if you pass `--yes` and `XAI_API_KEY`. Review anything it prints before you add it to the bank.
+
+---
+
+## Trademarks, sources, and takedowns
+
+**Trademarks.** "TriviaLodge" and "trivialodgeapp" are names used by TriviaLodge LLC. The MIT license covers this code. It does not grant rights to those names or to "Fact or Fiction" branding. If you publish a fork, please give it a different name and don't imply it's ours.
+
+**Sources.** Each true statement is written in our own words and links to a Wikipedia article. Wikipedia text is © its contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); none is copied here.
+
+**Privacy.** No accounts, cookies, or analytics. Your streak stays in your browser. Cloudflare processes request data, including IP addresses, to serve and protect the site and keeps short-lived logs.
+
+**Errors and takedowns.** Errors, corrections, or takedown requests: open a [GitHub issue](https://github.com/trivialodgeapp/fact-or-fiction/issues) or email [trivialodgeapp@gmail.com](mailto:trivialodgeapp@gmail.com).
 
 ---
 

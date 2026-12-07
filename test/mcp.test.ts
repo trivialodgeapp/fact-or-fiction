@@ -56,6 +56,12 @@ describe("MCP server", () => {
     expect(hidden.json.error).toBeUndefined();
     const hiddenBody = toolPayload(hidden);
     expect(hiddenBody.rounds).toHaveLength(2);
+    for (const item of hiddenBody.rounds) {
+      expect(item.note).toBe(
+        "One statement is true and one is false. Don't present either as fact until you call reveal_answer.",
+      );
+      expect(item).not.toHaveProperty("true_fact");
+    }
     const serialized = JSON.stringify(hiddenBody);
     expect(serialized).not.toContain("source_url");
     expect(serialized).not.toContain("why_fake");
