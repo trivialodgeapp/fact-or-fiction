@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fact or Fiction</title>
+    <meta name="description" content="Two statements, one true fact. Pick a topic, make a guess, and see the source." />
+    <meta name="theme-color" content="#f4ecdf" />
+    <meta property="og:title" content="Fact or Fiction" />
+    <meta property="og:description" content="Two statements. One is a real, sourced fact. Can you spot it?" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the round</a>
+    <header class="site-header">
+      <div class="brand">
+        <p class="kicker">A two-card game</p>
+        <h1>Fact or Fiction</h1>
+      </div>
+      <div class="scores" aria-label="Your scores, saved in this browser">
+        <p class="score"><span>Streak</span> <strong id="streak">0</strong></p>
+        <p class="score"><span>Best</span> <strong id="best">0</strong></p>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="topics" aria-labelledby="topics-label">
+        <div class="section-row">
+          <h2 id="topics-label">Topic</h2>
+          <p class="hint">Pick one, or stay on Random.</p>
+        </div>
+        <div id="topic-list" class="topic-list" role="group" aria-label="Topics"></div>
+      </section>
+
+      <p id="round-meta" class="round-meta"></p>
+      <h2 id="prompt" class="prompt">Which statement is true?</h2>
+      <p id="status" class="status" role="status" aria-live="polite">Dealing a round…</p>
+      <div id="board" class="board" aria-busy="true"></div>
+
+      <section id="outcome" class="outcome" hidden></section>
+
+      <div class="actions">
+        <button id="again" class="button primary" type="button" hidden>Play again</button>
+        <button id="share-open" class="button ghost" type="button" hidden>Share result</button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>True facts were written ahead of time and linked to a public source. They can still be wrong. Open the source if you want to be sure.</p>
+      <p>Not affiliated with xAI. <span class="credit">by trivialodgeapp</span></p>
+    </footer>
+
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <form method="dialog">
+        <h2 id="share-title">Your result card</h2>
+        <canvas id="share-card" width="1200" height="675" aria-label="Shareable result card"></canvas>
+        <div class="dialog-actions">
+          <a id="download" class="button primary" download="fact-or-fiction.png">Download PNG</a>
+          <a id="x-share" class="button ghost" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <button id="native-share" class="button ghost" type="button" hidden>Share image</button>
+          <button class="button text" type="submit" value="cancel">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript>
+      <p class="noscript">Fact or Fiction needs JavaScript to deal rounds and to remember your streak in this browser.</p>
+    </noscript>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
