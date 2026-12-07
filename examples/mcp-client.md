@@ -13,7 +13,7 @@ Checked against the [Remote MCP tools](https://docs.grok.com/developers/tools/re
 
 This server does not require a bearer token. The bank is public static data. A free Workers Rate Limiting binding caps each IP at about 120 requests a minute per location.
 
-Replace `https://YOUR_WORKER.workers.dev` after you deploy. Locally, use the URL `wrangler dev` prints, usually `http://127.0.0.1:8787`.
+The live server is `https://factorfiction.trivialodge.app` (MCP: `https://factorfiction.trivialodge.app/mcp`). The earlier `https://fact-or-fiction.trivialodge.workers.dev` address still works. If you deploy your own copy, replace the URL with yours. Locally, use the URL `wrangler dev` prints, usually `http://127.0.0.1:8787`.
 
 ## Tools
 
@@ -36,7 +36,7 @@ curl https://api.x.ai/v1/responses \
     "input": "Give me one fact-or-fiction round about space, then reveal the answer.",
     "tools": [{
       "type": "mcp",
-      "server_url": "https://YOUR_WORKER.workers.dev/mcp",
+      "server_url": "https://factorfiction.trivialodge.app/mcp",
       "server_label": "fact-or-fiction",
       "server_description": "Deal sourced fact-or-fiction rounds from a fixed question bank.",
       "allowed_tools": ["get_fact_or_fiction", "list_topics", "reveal_answer"]
@@ -59,7 +59,7 @@ chat = client.chat.create(
     model="grok-4.7",
     tools=[
         mcp(
-            server_url="https://YOUR_WORKER.workers.dev/mcp",
+            server_url="https://factorfiction.trivialodge.app/mcp",
             server_label="fact-or-fiction",
             server_description="Deal sourced fact-or-fiction rounds from a fixed question bank.",
             allowed_tool_names=["get_fact_or_fiction", "list_topics", "reveal_answer"],
@@ -83,7 +83,7 @@ const { text } = await generateText({
   prompt: "Deal one fact-or-fiction round about animals and then reveal it.",
   tools: {
     factOrFiction: xai.tools.mcpServer({
-      serverUrl: "https://YOUR_WORKER.workers.dev/mcp",
+      serverUrl: "https://factorfiction.trivialodge.app/mcp",
       serverLabel: "fact-or-fiction",
       serverDescription: "Deal sourced fact-or-fiction rounds from a fixed question bank.",
       allowedTools: ["get_fact_or_fiction", "list_topics", "reveal_answer"],

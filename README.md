@@ -2,11 +2,11 @@
 
 A single-player game: two statements appear, one is a real fact and one is a convincing fake, you guess which is true, and the reveal shows a source plus why the fake is wrong.
 
-**[Play it live](https://fact-or-fiction.trivialodge.workers.dev)**
-· [MCP endpoint](https://fact-or-fiction.trivialodge.workers.dev/mcp)
+**[Play it live](https://factorfiction.trivialodge.app)**
+· [MCP endpoint](https://factorfiction.trivialodge.app/mcp)
 · **[Source](https://github.com/trivialodgeapp/fact-or-fiction)**
 
-The game is live on Cloudflare’s free plan at $0.
+The game is live on Cloudflare’s free plan at $0. The earlier [workers.dev](https://fact-or-fiction.trivialodge.workers.dev) address still works.
 
 ![The live Fact or Fiction game loads two statements, a guess is chosen, and the reveal shows the source.](docs/demo.gif)
 
@@ -89,7 +89,7 @@ Open the URL Wrangler prints, usually <http://127.0.0.1:8787>.
 
 ## Deploy
 
-This copy is already live at [https://fact-or-fiction.trivialodge.workers.dev](https://fact-or-fiction.trivialodge.workers.dev), on Cloudflare’s free plan, at $0. A quick check is `GET /api/health`, which should return `"ok": true`.
+This copy is already live at [https://factorfiction.trivialodge.app](https://factorfiction.trivialodge.app), on Cloudflare’s free plan, at $0. The earlier [https://fact-or-fiction.trivialodge.workers.dev](https://fact-or-fiction.trivialodge.workers.dev) address still works. A quick check is `GET /api/health`, which should return `"ok": true`.
 
 To run your own copy, deploy from your Cloudflare account:
 
@@ -170,7 +170,9 @@ Streaks are stored in the browser, not on the server.
 
 The same Worker serves a remote MCP server at:
 
-`https://fact-or-fiction.trivialodge.workers.dev/mcp`
+`https://factorfiction.trivialodge.app/mcp`
+
+The earlier `https://fact-or-fiction.trivialodge.workers.dev/mcp` address still works.
 
 Grok can attach it as a Remote MCP tool on the **Responses API**. The transport is Streaming HTTP. Checked against [Remote MCP tools](https://docs.grok.com/developers/tools/remote-mcp) on 6 December 2026:
 
@@ -201,7 +203,7 @@ curl https://api.x.ai/v1/responses \
     "input": "Give me one fact-or-fiction round about space, then reveal the answer.",
     "tools": [{
       "type": "mcp",
-      "server_url": "https://fact-or-fiction.trivialodge.workers.dev/mcp",
+      "server_url": "https://factorfiction.trivialodge.app/mcp",
       "server_label": "fact-or-fiction",
       "server_description": "Deal sourced fact-or-fiction rounds from a fixed question bank.",
       "allowed_tools": ["get_fact_or_fiction", "list_topics", "reveal_answer"]
