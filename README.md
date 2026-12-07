@@ -49,7 +49,7 @@ The bank is in this public repository, so a determined reader can look up answer
 
 Grok wrote this question bank during development: 340 rounds across 20 topics, each with a true statement, a source URL, a plausible fake, and a one- or two-sentence explanation. The facts favor well-established claims (science, history, geography, animals, space, food, sports, the human body, language, and more).
 
-Before the bank was checked in, every source URL was fetched and had to respond. A sample of the stricter claims was also compared with the text of the cited page, and a few wordings were tightened so the page actually states the figure (for example the Moon’s semimajor axis, the mean ocean depth, and Cleopatra’s reign). No round was dropped for a dead link. The game does not re-check sources on each play.
+Each round links to a public source. A sample of rounds was compared with the cited page, and a few wordings were tightened to match what the page actually says. That check can still be wrong, and the game does not re-check sources on each play.
 
 `scripts/generate-bank.mjs` shows how you could regenerate rounds with the xAI Responses API, including web search and a JSON schema. You supply `XAI_API_KEY` yourself. The script is not run in CI, and the key is never committed. The shipped Worker does not call it.
 
@@ -240,6 +240,18 @@ npm run verify-sources
 ```
 
 `npm run generate-bank` is optional and spends money if you pass `--yes` and `XAI_API_KEY`. Review anything it prints before you add it to the bank.
+
+---
+
+## Trademarks, sources, and takedowns
+
+**Trademarks.** "TriviaLodge" and "trivialodgeapp" are names used by TriviaLodge LLC. The MIT license covers this code. It does not grant rights to those names or to "Fact or Fiction" branding. If you publish a fork, please give it a different name and don't imply it's ours.
+
+**Sources.** Each true statement is written in our own words and links to a Wikipedia article. Wikipedia text is © its contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); none is copied here.
+
+**Privacy.** No accounts, cookies, or analytics. Your streak stays in your browser. Cloudflare processes request data, including IP addresses, to serve and protect the site and keeps short-lived logs.
+
+**Errors and takedowns.** Errors, corrections, or takedown requests: open a [GitHub issue](https://github.com/trivialodgeapp/fact-or-fiction/issues) or email [trivialodgeapp@gmail.com](mailto:trivialodgeapp@gmail.com).
 
 ---
 
