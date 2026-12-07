@@ -2,10 +2,13 @@
 
 A single-player game: two statements appear, one is a real fact and one is a convincing fake, you guess which is true, and the reveal shows a source plus why the fake is wrong.
 
-![Demo GIF placeholder. Replace docs/demo-placeholder.svg with a 5–15 second docs/demo.gif of a round.](docs/demo-placeholder.svg)
-
-**Play the demo →** _Add your `workers.dev` URL here after `npx wrangler deploy`._
+**[Play it live](https://fact-or-fiction.trivialodge.workers.dev)**
+· [MCP endpoint](https://fact-or-fiction.trivialodge.workers.dev/mcp)
 · **[Source](https://github.com/trivialodgeapp/fact-or-fiction)**
+
+The game is live on Cloudflare’s free plan at $0.
+
+![The live Fact or Fiction game loads two statements, a guess is chosen, and the reveal shows the source.](docs/demo.gif)
 
 Built with [Grok](https://grok.com) and [Cloudflare Workers](https://developers.cloudflare.com/workers/). Not affiliated with xAI.
 
@@ -86,14 +89,16 @@ Open the URL Wrangler prints, usually <http://127.0.0.1:8787>.
 
 ## Deploy
 
-Deploy from your own Cloudflare account. This repo does not ship a live URL.
+This copy is already live at [https://fact-or-fiction.trivialodge.workers.dev](https://fact-or-fiction.trivialodge.workers.dev), on Cloudflare’s free plan, at $0. A quick check is `GET /api/health`, which should return `"ok": true`.
+
+To run your own copy, deploy from your Cloudflare account:
 
 ```bash
 npx wrangler login
 npx wrangler deploy
 ```
 
-The first deploy on a new account may ask you to register a `workers.dev` subdomain. No secrets and no KV namespace are required. Put the resulting URL in the demo line at the top of this README, and replace `docs/demo-placeholder.svg` with a short GIF of a real round.
+The first deploy on a new account may ask you to register a `workers.dev` subdomain. No secrets and no KV namespace are required.
 
 `namespace_id` on the rate limiter is account-wide. `74001` is arbitrary. Change it if another Worker in the same account already uses that id, or the counters will be shared.
 
@@ -102,6 +107,8 @@ The first deploy on a new account may ask you to register a `workers.dev` subdom
 ## HTTP API
 
 ### `GET /api/health`
+
+A quick check that the Worker is up. Open `/api/health` in a browser, or `curl` it.
 
 ```json
 { "ok": true, "mode": "static-bank", "rounds": 340, "topics": 20 }
@@ -163,7 +170,7 @@ Streaks are stored in the browser, not on the server.
 
 The same Worker serves a remote MCP server at:
 
-`https://YOUR_WORKER.workers.dev/mcp`
+`https://fact-or-fiction.trivialodge.workers.dev/mcp`
 
 Grok can attach it as a Remote MCP tool on the **Responses API**. The transport is Streaming HTTP. Checked against [Remote MCP tools](https://docs.grok.com/developers/tools/remote-mcp) on 6 December 2026:
 
@@ -194,7 +201,7 @@ curl https://api.x.ai/v1/responses \
     "input": "Give me one fact-or-fiction round about space, then reveal the answer.",
     "tools": [{
       "type": "mcp",
-      "server_url": "https://YOUR_WORKER.workers.dev/mcp",
+      "server_url": "https://fact-or-fiction.trivialodge.workers.dev/mcp",
       "server_label": "fact-or-fiction",
       "server_description": "Deal sourced fact-or-fiction rounds from a fixed question bank.",
       "allowed_tools": ["get_fact_or_fiction", "list_topics", "reveal_answer"]
