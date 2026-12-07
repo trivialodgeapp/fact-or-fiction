@@ -965,7 +965,7 @@
     "topic_slug": "animals",
     "difficulty": "medium",
     "true_fact": {
-      "text": "Wombats produce cube-shaped droppings, which helps the pieces stay put as they mark a trail.",
+      "text": "Wombats produce cube-shaped droppings, which helps the pieces stay put as they mark their territories.",
       "source_url": "https://en.wikipedia.org/wiki/Wombat",
       "source_title": "Wombat \u2014 Wikipedia"
     },
@@ -1175,7 +1175,7 @@
     "topic_slug": "food",
     "difficulty": "medium",
     "true_fact": {
-      "text": "Most of the green paste served as wasabi outside Japan is horseradish dyed green.",
+      "text": "Real wasabi is rare outside Japan; a common substitute for the green paste is horseradish dyed green.",
       "source_url": "https://en.wikipedia.org/wiki/Wasabi",
       "source_title": "Wasabi \u2014 Wikipedia"
     },
@@ -2255,13 +2255,13 @@
     "topic_slug": "language",
     "difficulty": "medium",
     "true_fact": {
-      "text": "In Dutch, the @ sign is called an apenstaartje, a little monkey tail.",
+      "text": "In Dutch, the @ sign is called an apenstaartje, or apenstaart, a little monkey tail.",
       "source_url": "https://en.wikipedia.org/wiki/At_sign",
       "source_title": "At sign \u2014 Wikipedia"
     },
     "fake_fact": {
       "text": "In Dutch, the @ sign is called a vraagteken, the same word used for the question mark.",
-      "why_fake": "Dutch speakers call @ an apenstaartje. Vraagteken is the word for the question mark."
+      "why_fake": "Dutch speakers call @ an apenstaartje or apenstaart. Vraagteken is the word for the question mark."
     }
   },
   {
